@@ -932,7 +932,7 @@ async function exView(id, mode = "blank") {
       applyStatus(r.status);
       if (r.passed) { refreshExtras(); nextSlot.replaceChildren(nextBar(ex, true)); }
     } }, "Submit"), "Run the hidden tests and record the attempt. A pass counts toward the step.")), out]);
-  main.append(nextSlot, bugSlot, controlEl, assistWhat, extras);
+  main.append(nextSlot, bugSlot, ...[controlEl, assistWhat].filter(Boolean), extras);  // append(null) prints "null"
   if (ex.status.tests && ex.name_bug) bugSlot.append(bugPanel(ex, id, refreshStatus));
 }
 

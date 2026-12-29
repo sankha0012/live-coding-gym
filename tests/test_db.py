@@ -43,3 +43,24 @@ def test_mocks(conn):
     rows = db.finished_mocks(conn)
     assert json.loads(rows[0]["score_json"]) == {"total": 70}
     assert json.loads(db.get_mock(conn, m)["state_json"])["done"] is True
+
+
+def test_threads_can_share_one_connection(conn):
+    """FastAPI runs routes on worker threads; a page load asks several things at once."""
+    import threading
+
+    db.save_review(conn, "x", "code", {}, {"status": "ok", "scores": {}, "verdict": "", "feedback": ""})
+    errors = []
+
+    def work():
+        for _ in range(500):
+            try:
+                db.latest_review(conn, "x", "code")
+                db.get_setting(conn, "dev")
+            except Exception as e:
+                errors.append(repr(e))
+
+    threads = [threading.Thread(target=work) for _ in range(8)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert errors[:3] == []

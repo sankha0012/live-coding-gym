@@ -1,16 +1,16 @@
-# Graph Report - live-coding-gym  (2026-11-23)
+# Graph Report - live-coding-gym  (2026-12-29)
 
 ## Corpus Check
-- 3615 files · ~466,676 words
+- 3615 files · ~466,784 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 7926 nodes · 7447 edges · 2870 communities (2688 shown, 182 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 107 edges (avg confidence: 0.57)
+- 7932 nodes · 7456 edges · 2869 communities (2687 shown, 182 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 108 edges (avg confidence: 0.57)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bc16a07c`
+- Built from commit: `ae812f28`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -527,6 +527,7 @@
 - tool-ci-cd-ml.md
 - tool-cloud-platforms.md
 - tool-data-versioning.md
+- conftest.py
 - test_redesign.py
 - reviewer.py
 - 03-senior.md
@@ -671,8 +672,6 @@
 - test-what-to-test.md
 - mock.py
 - Control check: an AI interviewer asks about your own code (2026-11-19)
-- test_content_extras.py
-- journey
 - tg-accept-reject-a/script.py
 - tg-accept-reject-b/script.py
 - make_delivery_data.py
@@ -693,19 +692,19 @@
 ## Surprising Connections (you probably didn't know these)
 - `_mk()` --indirect_call--> `good()`  [INFERRED]
   content/s04-robust-code/exercises/prod-breaker/tests/test_hidden.py → tests/test_gates.py
-- `test_exercises_sort_by_order_then_id()` --calls--> `load_content()`  [EXTRACTED]
-  tests/test_content_extras.py → gym/content.py
 - `build_rows()` --calls--> `pick()`  [INFERRED]
   tools/make_delivery_data.py → gym/mock.py
 - `client()` --calls--> `create_app()`  [EXTRACTED]
   tests/test_app.py → gym/app.py
 - `test_pending_review_can_be_retried()` --calls--> `create_app()`  [EXTRACTED]
   tests/test_app.py → gym/app.py
+- `env()` --calls--> `create_app()`  [EXTRACTED]
+  tests/test_assistant.py → gym/app.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (2870 total, 182 thin omitted)
+## Communities (2869 total, 182 thin omitted)
 
 ### Community 0 - "drift_alarm"
 Cohesion: 0.08
@@ -716,8 +715,8 @@ Cohesion: 0.11
 Nodes (33): check_sql(), _pytest(), _query(), Run pytest on test_candidate.py in a temp dir holding `files` (name -> text)., Grade a learner's test file: it must pass on `good` and fail on every `bads`…, Run hidden pytest tests against a submission saved as solution.py., Run code as a script with no tests, like the Run button on Coderbyte., run_python_free() (+25 more)
 
 ### Community 2 - "load_content"
-Cohesion: 0.13
-Nodes (15): Exercise, _existing(), load_content(), load_exercise(), Evaluation after a core build passes. 0: none. 1: What if. 2: What if, then a…, Rubric criteria as plain strings. YAML reads an unquoted `Names a risk: text`…, _read(), _rubric() (+7 more)
+Cohesion: 0.12
+Nodes (23): Exercise, _existing(), load_content(), load_exercise(), Evaluation after a core build passes. 0: none. 1: What if. 2: What if, then a…, Rubric criteria as plain strings. YAML reads an unquoted `Names a risk: text`…, _read(), _rubric() (+15 more)
 
 ### Community 3 - "backoff_delay"
 Cohesion: 0.15
@@ -2024,12 +2023,12 @@ Cohesion: 0.11
 Nodes (24): apply(), ask(), build_prompt(), _conversation(), current(), get_scores(), make_questions(), new_state() (+16 more)
 
 ### Community 986 - "test_gates.py"
-Cohesion: 0.27
-Nodes (14): add_chat(), add_event(), _insert(), Record that the learner did something (for example ran code) and where in the…, record_attempt(), save_review(), good(), Tests passed but the prompts are not graded yet: not done, but the landing page… (+6 more)
+Cohesion: 0.21
+Nodes (19): add_chat(), _insert(), record_attempt(), save_review(), journey(), One row per step. Steps unlock in order; an optional step is always open and…, step_status(), good() (+11 more)
 
 ### Community 1212 - "db.py"
-Cohesion: 0.09
-Nodes (14): build_prompts(), chat_history(), get_attempt(), get_review(), is_assisted(), latest_review(), passed_attempts(), The messages that asked the assistant for code: those are the prompts that get… (+6 more)
+Cohesion: 0.07
+Nodes (21): add_event(), build_prompts(), chat_history(), get_attempt(), get_review(), latest_review(), passed_attempts(), Record that the learner did something (for example ran code) and where in the… (+13 more)
 
 ### Community 1215 - "tool-ci-cd-ml.md"
 Cohesion: 0.40
@@ -2043,17 +2042,21 @@ Nodes (4): Details, Likely interview questions, See also, What to say and what n
 Cohesion: 0.40
 Nodes (4): Details, Likely interview questions, See also, What to say and what not to claim
 
+### Community 1320 - "conftest.py"
+Cohesion: 0.28
+Nodes (6): connect(), _PerThread, One sqlite connection per thread behind one handle. FastAPI runs routes on…, conn(), fixture, steps()
+
 ### Community 1371 - "test_redesign.py"
-Cohesion: 0.11
-Nodes (32): connect(), save_whatif(), set_whatif_ok(), answer_all(), asked(), env(), files(), post() (+24 more)
+Cohesion: 0.12
+Nodes (31): save_whatif(), set_whatif_ok(), answer_all(), asked(), env(), files(), post(), fixture (+23 more)
 
 ### Community 1411 - "reviewer.py"
 Cohesion: 0.18
 Nodes (14): build_prompt(), call_groq(), _material(), parse_review(), provider_info(), Groq's OpenAI-compatible chat endpoint, asked for a JSON object., What the settings menu shows: label, model in use, and whether a key is…, review() (+6 more)
 
 ### Community 1543 - "exercise_status"
-Cohesion: 0.33
-Nodes (10): get_control(), get_whatif(), defended(), exercise_status(), The learner answered the interviewer's questions about their own passing code.…, _review_ok(), step_status(), _whatif_ok() (+2 more)
+Cohesion: 0.39
+Nodes (8): get_control(), get_whatif(), is_assisted(), defended(), exercise_status(), The learner answered the interviewer's questions about their own passing code.…, _review_ok(), _whatif_ok()
 
 ### Community 1545 - "tool-docker.md"
 Cohesion: 0.40
@@ -2607,14 +2610,6 @@ Nodes (10): pick(), ratio(), Up to two Python tasks flagged mock: true., Share o
 Cohesion: 0.33
 Nodes (5): Control check: an AI interviewer asks about your own code (2026-11-19), Decision, Design, Known limits, Problem
 
-### Community 1923 - "test_content_extras.py"
-Cohesion: 0.38
-Nodes (11): build(), load_one(), One step with one exercise 'e1'. files maps path-under-exercise -> text., test_exercises_sort_by_order_then_id(), test_extras_and_wrong_solutions(), test_files_are_resolved_and_must_exist(), test_quiz_loads_and_rejects_bad_answer_index(), test_rubric_items_with_a_colon_stay_strings() (+3 more)
-
-### Community 2056 - "journey"
-Cohesion: 0.29
-Nodes (8): unlock(), unlocked(), journey(), One row per step. Steps unlock in order; an optional step is always open and…, test_unlocks(), test_fresh_journey_only_first_step_unlocked(), test_journey_reports_needed_count(), test_manual_unlock()
-
 ### Community 2171 - "tg-accept-reject-b/script.py"
 Cohesion: 0.60
 Nodes (3): evaluate(), precision(), test_precision()
@@ -2635,9 +2630,9 @@ Nodes (5): includeFiles, maxDuration, functions, api/index.py, rewrites
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `load_content()` connect `load_content` to `test_content_extras.py`, `check`, `app.py`, `test_redesign.py`, `create_app`, `check_content.py`?**
-  _High betweenness centrality (0.000) - this node is a cross-community bridge._
-- **Why does `create_app()` connect `create_app` to `load_content`, `test_app.py`, `test_assistant.py`, `app.py`, `test_redesign.py`, `check_content.py`?**
+- **Why does `_PerThread` connect `conftest.py` to `db.py`?**
+  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+- **Why does `load_content()` connect `load_content` to `conftest.py`, `check`, `app.py`, `test_redesign.py`, `create_app`, `check_content.py`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
 - **What connects `Version`, `Version`, `Version` to the rest of the system?**
   _964 weakly-connected nodes found - possible documentation gaps or missing edges._
@@ -2646,6 +2641,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `runner.py` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `load_content` be split into smaller, more focused modules?**
-  _Cohesion score 0.13438735177865613 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12043010752688173 - nodes in this community are weakly interconnected._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.11221507890122735 - nodes in this community are weakly interconnected._

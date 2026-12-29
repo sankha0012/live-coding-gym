@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import threading
 from pathlib import Path
 
 SCHEMA = """
@@ -30,12 +31,24 @@ CREATE TABLE IF NOT EXISTS mocks (
 """
 
 
+class _PerThread:
+    """One sqlite connection per thread behind one handle. FastAPI runs routes on worker threads, and a single
+    shared connection raises InterfaceError as soon as two requests overlap."""
+
+    def __init__(self, path):
+        self._path, self._local = path, threading.local()
+
+    def __getattr__(self, name):
+        conn = getattr(self._local, "conn", None)
+        if conn is None:
+            conn = self._local.conn = sqlite3.connect(self._path)
+            conn.row_factory = sqlite3.Row
+        return getattr(conn, name)
+
+
 def connect(path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    # ponytail: one shared connection across FastAPI's worker threads. Fine for
-    # a single local user; use a connection per request if writes ever overlap.
-    conn = sqlite3.connect(path, check_same_thread=False)
-    conn.row_factory = sqlite3.Row
+    conn = _PerThread(path)
     conn.executescript(SCHEMA)
     if "size" not in {r["name"] for r in conn.execute("PRAGMA table_info(chat)")}:  # older progress files
         conn.execute("ALTER TABLE chat ADD COLUMN size TEXT")
